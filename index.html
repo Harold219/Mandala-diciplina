@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mandala de Disciplina</title>
+<meta name="description" content="Tracker mensual de hábitos en forma de mandala radial" />
+<meta name="theme-color" content="#14181A" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">Planificación mensual</span>
+      <h1>Mandala de Disciplina</h1>
+    </div>
+    <div class="month-nav">
+      <button class="icon-btn" id="prevMonth" aria-label="Mes anterior">‹</button>
+      <div class="month-label" id="monthLabel">Julio 2026</div>
+      <button class="icon-btn" id="nextMonth" aria-label="Mes siguiente">›</button>
+    </div>
+  </header>
+
+  <nav class="view-switch" role="tablist" aria-label="Cambiar de vista">
+    <button class="switch-btn is-active" data-view="radial" role="tab" aria-selected="true">Mandala</button>
+    <button class="switch-btn" data-view="grid" role="tab" aria-selected="false">Bitácora</button>
+  </nav>
+
+  <main>
+
+    <section class="view" id="view-radial">
+      <div class="mandala-wrap">
+        <svg id="mandala" viewBox="0 0 800 800" aria-label="Mandala de hábitos del mes"></svg>
+      </div>
+      <p class="hint">Toca una celda para marcarla: vacío → cumplido → fallido → vacío.</p>
+
+      <div class="legend" id="legend"></div>
+
+      <form class="add-habit" id="addHabitForm">
+        <input type="text" id="newHabitInput" placeholder="Añadir hábito nuevo…" maxlength="40" autocomplete="off" />
+        <button type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <section class="view" id="view-grid" hidden>
+      <div class="grid-scroll">
+        <table class="ledger" id="ledgerTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <form class="add-habit" id="addHabitFormGrid">
+        <input type="text" id="newHabitInputGrid" placeholder="Añadir hábito nuevo…" maxlength="40" autocomplete="off" />
+        <button type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <section class="notes">
+      <div class="note-card">
+        <h2>Observaciones</h2>
+        <textarea id="observations" placeholder="¿Qué está funcionando? ¿Qué hay que ajustar?"></textarea>
+      </div>
+      <div class="note-card">
+        <h2>Metas clave</h2>
+        <textarea id="goals" placeholder="Las 3 cosas que definen si este mes fue bueno."></textarea>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+  </main>
+
+  <footer class="foot">
+    <p>“A la disciplina no le importa cómo te sientas. Disciplina es hacer lo que hay que hacer, incluso cuando no tienes ganas de hacerlo.”</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
