@@ -26,6 +26,56 @@
   let currentView = localStorage.getItem("mandala:view") || "radial";
   let lastToggled = null; // { habitId, day } — used to trigger a micro pop only on the cell just tapped
 
+  // ---------- Motivational phrases ----------
+
+  const MOTIVATIONAL_PHRASES = [
+    "La disciplina es el puente entre metas y logros.",
+    "No esperes motivación, construye hábito.",
+    "Cada día que cumples, te construyes a ti mismo.",
+    "La constancia vence a lo imposible.",
+    "Pequeños pasos, grandes resultados.",
+    "Hoy es un buen día para ser mejor que ayer.",
+    "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
+    "No importa lo lento que vayas, siempre y cuando no te detengas.",
+    "La disciplina es elegir entre lo que quieres ahora y lo que más quieres.",
+    "Cada hábito cumplido es un ladrillo de tu futuro.",
+    "El hábito no es algo que se hace, es algo que se construye.",
+    "Quien domina a sí mismo es más fuerte que quien domina a otros.",
+    "La regularidad es más importante que la intensidad.",
+    "No necesitas ser perfecto, solo constante.",
+    "Cada marca en el mandala es una victoria sobre la pereza.",
+    "Disciplina es hacer lo que debes, cuando debes, quieras o no.",
+    "La repetición convierte la acción en hábito y el hábito en identidad.",
+    "Hoy cumples, mañana agradeces.",
+    "Tu futuro yo te está mirando. No lo decepciones.",
+    "El camino más corto entre lo que eres y lo que quieres es la disciplina.",
+    "No se trata de motivación, se trata de compromiso.",
+    "Cada día sin cumplir es un día que no recuperas.",
+    "Los hábitos son las autopistas del cambio personal.",
+    "La disciplina duele menos que el arrepentimiento.",
+    "Sé disciplinado cuando no tienes ganas, eso es lo que te diferencia.",
+  ];
+
+  let motvTimer = null;
+  let lastPhraseIdx = -1;
+
+  function showRandomPhrase() {
+    let idx;
+    do { idx = Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length); }
+    while (idx === lastPhraseIdx && MOTIVATIONAL_PHRASES.length > 1);
+    lastPhraseIdx = idx;
+    showToast(MOTIVATIONAL_PHRASES[idx]);
+  }
+
+  function startMotvTimer() {
+    stopMotvTimer();
+    motvTimer = setInterval(showRandomPhrase, 5 * 60 * 1000);
+  }
+
+  function stopMotvTimer() {
+    if (motvTimer) { clearInterval(motvTimer); motvTimer = null; }
+  }
+
   // ---------- State ----------
 
   function defaultState() {
@@ -519,6 +569,8 @@
 
   setView(currentView);
   renderAll();
+  showRandomPhrase();
+  startMotvTimer();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
